@@ -4,32 +4,56 @@
 
 ## Русский
 
-Минимальный **контент-мод** для [Horizon](https://github.com/horizon-rust/horizon) (Rust-переписывание Minecraft Java 26.3). Добавляет блок `glowing_amethyst`. Собран `cargo-horizon-mod`, лаунчер не нужен.
+Моды для [Horizon](https://github.com/horizon-rust/horizon) — Rust-клиента Minecraft 26.3 (`.hmod`, не Fabric). **Это не композитор Waylandcraft**: порт композитора на API Horizon (`horizon-mixins`) не выполнен.
+
+### Что внутри
+
+| Мод | Тип | Что делает | Статус |
+|---|---|---|---|
+| `glowing_blocks` | контент-мод (`data/` + `assets/`, без кода) | добавляет блок `glowing_amethyst` (лёгкий камень, кирка, рецепт) | ✅ собран `cargo-horizon-mod`, лаунчер не нужен |
+| `wlc_wasm` | Rust/wasm-мод (`src/` → `mod.wasm`) | хук `player_logged_in` — приветствует игрока при входе | ✅ собран `cargo-horizon-mod build --wasm` (Rust 1.99.1, SDK `2b77287`); **тестовый мод, не композитор** |
+| `wlc_horizon_native` | каркас нативного Rust-мода (`native-mod-wlc/`) | заглушка-приветствие | ⚠️ только `cargo check`; `.hmod` не собран — нужен `horizon-launcher native-build` с инстансом игры |
 
 ### Скачать
 
-**v0.1.0+mc26.3** — [![Скачать .hmod](https://img.shields.io/badge/DOWNLOAD-HMOD-2ea44f)](https://github.com/AmazingCoderA/horizon-mods/releases/download/v0.1.0%2Bmc26.3/glowing_blocks-0.1.0%2Bmc26.3.hmod)
+**glowing_blocks 0.1.0 (MC 26.3)** — [![Download .hmod](https://img.shields.io/badge/DOWNLOAD-HMOD-2ea44f)](https://github.com/AmazingCoderA/horizon-mods/releases/download/v0.1.0%2Bmc26.3/glowing_blocks-0.1.0%2Bmc26.3.hmod)
 
-Установка: положить `.hmod` в папку игры `horizon-mods/`, добавить `mod.glowing_blocks:true` в `horizon-mods.txt`.
+**wlc_wasm 0.1.0 (MC 26.3)** — [![Download .hmod](https://img.shields.io/badge/DOWNLOAD-HMOD-2ea44f)](https://github.com/AmazingCoderA/horizon-mods/releases/download/v0.1.0-wasm-mc26.3/wlc_wasm-0.1.0%2Bmc26.3.hmod)
+
+Установка: положить `.hmod` в папку игры `horizon-mods/` и добавить в `horizon-mods.txt`:
+- для `glowing_blocks`: `mod.glowing_blocks:true`;
+- для `wlc_wasm`: `mod.wlc_wasm:true`.
+
+Хэши — в [`CHECKSUMS.md`](CHECKSUMS.md). Исходники — `wasm-mod-wlc/`, `native-mod-wlc/`, `assets/`, `data/`.
 
 ### Атрибуция
 
-Основано на шаблоне [horizon-rust/horizon-native-mod-template](https://github.com/horizon-rust/horizon-native-mod-template) и генераторе контент-модов Horizon. Авторство — **Horizon Team** (Ludovic Marie и контрибьюторы). Лицензия MIT (`LICENSE`). **Раскрытие LLM:** сборка и документация подготовлены с помощью LLM (агент OpenCode). Это не официальный продукт Mojang/Microsoft.
-
-**Важно:** это не композитор Waylandcraft. Порт композитора на API Horizon (`horizon-mixins`) не выполнен.
+Основано на шаблоне [horizon-rust/horizon-native-mod-template](https://github.com/horizon-rust/horizon-native-mod-template) и генераторе контент-модов Horizon. Авторство — **Horizon Team** (Ludovic Marie и контрибьюторы). Лицензия MIT (`LICENSE`). **Раскрытие LLM:** исходники, сборка и документация подготовлены с помощью LLM (агент OpenCode). Это не официальный продукт Mojang/Microsoft.
 
 ## English
 
-A minimal **content mod** for [Horizon](https://github.com/horizon-rust/horizon), the Rust rewrite of Minecraft Java 26.3. Adds one `glowing_amethyst` block. Built with `cargo-horizon-mod`; no launcher required.
+Mods for [Horizon](https://github.com/horizon-rust/horizon), the Rust rewrite of Minecraft Java 26.3 (`.hmod`, not Fabric). **This is not the WaylandCraft compositor**: the compositor port to Horizon's `horizon-mixins` API has not been done.
+
+### Contents
+
+| Mod | Type | What it does | Status |
+|---|---|---|---|
+| `glowing_blocks` | content mod (`data/` + `assets/`, no code) | adds a `glowing_amethyst` block (light source, pickaxe-mineable, recipe) | ✅ built with `cargo-horizon-mod`, no launcher required |
+| `wlc_wasm` | Rust/wasm mod (`src/` → `mod.wasm`) | `player_logged_in` hook — greets the player on join | ✅ built with `cargo-horizon-mod build --wasm` (Rust 1.99.1, SDK `2b77287`); **test mod, not the compositor** |
+| `wlc_horizon_native` | native Rust mod scaffold (`native-mod-wlc/`) | greeting stub | ⚠️ `cargo check` only; no `.hmod` — needs `horizon-launcher native-build` with a game instance |
 
 ### Download
 
-**v0.1.0+mc26.3** — [![Download .hmod](https://img.shields.io/badge/DOWNLOAD-HMOD-2ea44f)](https://github.com/AmazingCoderA/horizon-mods/releases/download/v0.1.0%2Bmc26.3/glowing_blocks-0.1.0%2Bmc26.3.hmod)
+**glowing_blocks 0.1.0 (MC 26.3)** — [![Download .hmod](https://img.shields.io/badge/DOWNLOAD-HMOD-2ea44f)](https://github.com/AmazingCoderA/horizon-mods/releases/download/v0.1.0%2Bmc26.3/glowing_blocks-0.1.0%2Bmc26.3.hmod)
 
-Install: copy the `.hmod` into the game folder's `horizon-mods/` and add `mod.glowing_blocks:true` to `horizon-mods.txt`.
+**wlc_wasm 0.1.0 (MC 26.3)** — [![Download .hmod](https://img.shields.io/badge/DOWNLOAD-HMOD-2ea44f)](https://github.com/AmazingCoderA/horizon-mods/releases/download/v0.1.0-wasm-mc26.3/wlc_wasm-0.1.0%2Bmc26.3.hmod)
+
+Install: copy the `.hmod` into the game folder's `horizon-mods/` and add to `horizon-mods.txt`:
+- `glowing_blocks`: `mod.glowing_blocks:true`;
+- `wlc_wasm`: `mod.wlc_wasm:true`.
+
+Hashes: [`CHECKSUMS.md`](CHECKSUMS.md). Sources: `wasm-mod-wlc/`, `native-mod-wlc/`, `assets/`, `data/`.
 
 ### Attribution
 
-Based on [horizon-rust/horizon-native-mod-template](https://github.com/horizon-rust/horizon-native-mod-template) and Horizon's content-mod generator. Credit to the **Horizon Team** (Ludovic Marie and contributors). MIT license (`LICENSE`). **LLM disclosure:** build and documentation were prepared with LLM assistance (OpenCode agent). Not an official Mojang/Microsoft product.
-
-**Note:** this is not the WaylandCraft compositor; that port to Horizon's `horizon-mixins` has not been done.
+Based on [horizon-rust/horizon-native-mod-template](https://github.com/horizon-rust/horizon-native-mod-template) and Horizon's content-mod generator. Credit to the **Horizon Team** (Ludovic Marie and contributors). MIT license (`LICENSE`). **LLM disclosure:** sources, build and documentation were prepared with LLM assistance (OpenCode agent). Not an official Mojang/Microsoft product.
