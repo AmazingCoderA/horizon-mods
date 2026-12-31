@@ -16,6 +16,8 @@
 
 ### Скачать
 
+🎄 **Новогодний релиз 2027** — [оба мода одним релизом](https://github.com/AmazingCoderA/horizon-mods/releases/tag/newyear-2027).
+
 **glowing_blocks 0.1.0 (MC 26.3)** — [![Download .hmod](https://img.shields.io/badge/DOWNLOAD-HMOD-2ea44f)](https://github.com/AmazingCoderA/horizon-mods/releases/download/v0.1.0%2Bmc26.3/glowing_blocks-0.1.0%2Bmc26.3.hmod)
 
 **wlc_wasm 0.1.0 (MC 26.3)** — [![Download .hmod](https://img.shields.io/badge/DOWNLOAD-HMOD-2ea44f)](https://github.com/AmazingCoderA/horizon-mods/releases/download/v0.1.0-wasm-mc26.3/wlc_wasm-0.1.0%2Bmc26.3.hmod)
@@ -43,6 +45,8 @@ Mods for [Horizon](https://github.com/horizon-rust/horizon), the Rust rewrite of
 | `wlc_horizon_native` | native Rust mod scaffold (`native-mod-wlc/`) | greeting stub | ⚠️ `cargo check` only; no `.hmod` — needs `horizon-launcher native-build` with a game instance |
 
 ### Download
+
+🎄 **New Year 2027 release** — [both mods in one release](https://github.com/AmazingCoderA/horizon-mods/releases/tag/newyear-2027).
 
 **glowing_blocks 0.1.0 (MC 26.3)** — [![Download .hmod](https://img.shields.io/badge/DOWNLOAD-HMOD-2ea44f)](https://github.com/AmazingCoderA/horizon-mods/releases/download/v0.1.0%2Bmc26.3/glowing_blocks-0.1.0%2Bmc26.3.hmod)
 
